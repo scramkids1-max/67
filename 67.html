@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCP-67 Phonk Experience</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        #credit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+        }
+        #credit p {
+            margin: 5px 0;
+            font-size: 16px;
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+            animation-delay: 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        #video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <img id="video-bg" src="https://media1.tenor.com/m/wXfbbjRyyWcAAAAC/scp-067-67.gif" alt="SCP-067 Analog Horror GIF">
+        <div id="overlay"></div>
+    </div>
+    <audio id="phonk-audio" autoplay loop muted>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <div id="credit">
+        <p>Made by Rylan</p>
+    </div>
+    <script>
+        // Autoplay audio workaround
+        const audio = document.getElementById('phonk-audio');
+        document.body.addEventListener('click', () => {
+            if (audio.muted) {
+                audio.muted = false;
+                audio.play().catch(error => console.error('Audio play failed:', error));
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
